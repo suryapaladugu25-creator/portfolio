@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Sparkles, Layers, Box, Terminal, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Clock } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
+import { SOCIAL_LINKS } from '../lib/constants';
 
 interface Project {
   id: string;
@@ -12,88 +13,90 @@ interface Project {
   tech: string[];
   features: string[];
   githubUrl: string;
-  liveUrl: string;
+  liveUrl: string | null;
   comicBadge: string;
   accentColor: string;
   bannerGradient: string;
 }
 
 export const ProjectsSection: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
   const projects: Project[] = [
+    {
+      id: 'surya-portfolio',
+      title: 'SURYA.DEV PORTFOLIO',
+      tagline: 'Vice City Interactive Comic Portfolio & Local Studio',
+      issueNumber: 'MISSION #01',
+      description:
+        'A responsive React 19 + TypeScript portfolio featuring a 7-layer parallax Vice City skyline, custom animated waving avatar, persistent dark/light themes, localStorage-backed Profile Manager & Demo Inbox, and accessible contact validation with mailto delivery.',
+      tech: ['React 19', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
+      features: [
+        'Multi-layer scroll parallax & Vice City day/night themes',
+        'Animated SVG + layered PNG character greeting wave',
+        'Client-side Profile Manager & Demo Message Inbox',
+      ],
+      githubUrl: 'https://github.com/suryapaladugu25-creator/portfolio',
+      liveUrl: null,
+      comicBadge: 'LIVE REPO',
+      accentColor: '#00F0FF',
+      bannerGradient: 'from-cyan-900/80 via-blue-900/60 to-purple-950/90',
+    },
     {
       id: 'llm-playground',
       title: 'LLM PLAYGROUND 3D',
       tagline: 'Interactive 3D Prompt Engineering & Vector Visualizer',
-      issueNumber: 'MISSION #01',
-      description: 'A cutting-edge WebGL prompt evaluation environment where LLM embeddings, latent tokens, and attention weights are rendered as a dynamic 3D celestial particle galaxy. Features real-time parameter tweaking and multi-model benchmarking.',
-      tech: ['React', 'Three.js', 'TypeScript', 'Tailwind CSS', 'OpenAI API', 'GLSL'],
+      issueNumber: 'MISSION #02',
+      description:
+        'A cutting-edge WebGL prompt evaluation environment where LLM embeddings, latent tokens, and attention weights are rendered as a dynamic 3D celestial particle galaxy. Features real-time parameter tweaking and multi-model benchmarking.',
+      tech: ['React', 'Three.js', 'TypeScript', 'Tailwind CSS', 'GLSL'],
       features: [
         '3D Vector space embedding clusters',
         'Real-time token attention heatmap graphs',
-        'Model benchmark comparisons (Latency vs. Perplexity)'
+        'Model benchmark comparisons (Latency vs. Perplexity)',
       ],
-      githubUrl: 'https://github.com',
-      liveUrl: 'https://example.com',
+      githubUrl: SOCIAL_LINKS.github.url,
+      liveUrl: null,
       comicBadge: 'FLAGSHIP',
-      accentColor: '#00F0FF',
-      bannerGradient: 'from-cyan-900/80 via-blue-900/60 to-purple-950/90'
+      accentColor: '#FF007F',
+      bannerGradient: 'from-pink-900/80 via-purple-900/60 to-indigo-950/90',
     },
     {
       id: 'devhub',
       title: 'DEVHUB COLLABORATIVE',
       tagline: 'Real-time Multiplayer Code Editor & Audio Huddles',
-      issueNumber: 'MISSION #02',
-      description: 'High-throughput developer collaboration hub with sandboxed code execution, synchronized multi-cursor editing, live audio channels, and persistent project workspaces designed for distributed hackathons.',
+      issueNumber: 'MISSION #03',
+      description:
+        'High-throughput developer collaboration hub with sandboxed code execution, synchronized multi-cursor editing, live audio channels, and persistent project workspaces designed for distributed hackathons.',
       tech: ['Next.js', 'Node.js', 'WebSockets', 'Docker', 'Redis', 'WebRTC'],
       features: [
         'Sub-15ms multi-cursor CRDT synchronization',
         'Isolated Docker containers for Python & C++ execution',
-        'Integrated peer-to-peer voice channels'
+        'Integrated peer-to-peer voice channels',
       ],
-      githubUrl: 'https://github.com',
-      liveUrl: 'https://example.com',
-      comicBadge: 'POPULAR',
-      accentColor: '#FF007F',
-      bannerGradient: 'from-pink-900/80 via-purple-900/60 to-indigo-950/90'
-    },
-    {
-      id: 'snippetvault',
-      title: 'SNIPPETVAULT ENGINE',
-      tagline: 'Instant Semantic Code Search & Encrypted Keychains',
-      issueNumber: 'MISSION #03',
-      description: 'Local-first developer vault for organizing, tagging, and instantly recalling code patterns. Uses client-side WebAssembly embedding search for zero-latency retrieval even in offline flight conditions.',
-      tech: ['React', 'TypeScript', 'Rust / Wasm', 'IndexedDB', 'Tailwind'],
-      features: [
-        'Sub-millisecond fuzzy & semantic regex search',
-        'Zero-knowledge AES-256 client-side encryption',
-        'One-click GitHub Gist bidirectional sync'
-      ],
-      githubUrl: 'https://github.com',
-      liveUrl: 'https://example.com',
-      comicBadge: 'UTILITY',
+      githubUrl: SOCIAL_LINKS.github.url,
+      liveUrl: null,
+      comicBadge: 'CONCEPT',
       accentColor: '#FFDE59',
-      bannerGradient: 'from-amber-900/80 via-orange-900/60 to-stone-950/90'
+      bannerGradient: 'from-amber-900/80 via-orange-900/60 to-stone-950/90',
     },
     {
       id: 'algovis',
       title: 'ALGOVIS ARCADE',
       tagline: 'Retro Neon Algorithm & Graph Traversal Visualizer',
       issueNumber: 'MISSION #04',
-      description: 'Transforms complex sorting algorithms, Dijkstra pathfinding, and dynamic programming trees into 80s arcade neon visualizations with synchronized 8-bit sound synthesis.',
+      description:
+        'Transforms complex sorting algorithms, Dijkstra pathfinding, and dynamic programming trees into 80s arcade neon visualizations with synchronized 8-bit sound synthesis.',
       tech: ['React', 'HTML5 Canvas', 'Web Audio API', 'TypeScript', 'Tailwind'],
       features: [
         'Step-by-step memory stack inspection',
         'Interactive maze generator with A* search paths',
-        'Synthesizer pitch feedback corresponding to element swaps'
+        'Synthesizer pitch feedback corresponding to element swaps',
       ],
-      githubUrl: 'https://github.com',
-      liveUrl: 'https://example.com',
+      githubUrl: SOCIAL_LINKS.github.url,
+      liveUrl: null,
       comicBadge: 'ARCADE',
       accentColor: '#9D00FF',
-      bannerGradient: 'from-purple-900/80 via-violet-900/60 to-zinc-950/90'
-    }
+      bannerGradient: 'from-purple-900/80 via-violet-900/60 to-zinc-950/90',
+    },
   ];
 
   return (
@@ -110,11 +113,19 @@ export const ProjectsSection: React.FC = () => {
             </span>
           </div>
           <h2 className="text-4xl sm:text-6xl font-bangers tracking-wider text-[#15152F] dark:text-white mt-1 transition-colors duration-300">
-            FEATURED <span className="text-vice-pink">MISSIONS & CODE</span>
+            FEATURED <span className="text-vice-pink">MISSIONS &amp; CODE</span>
           </h2>
         </div>
         <div className="text-left sm:text-right font-mono text-xs text-purple-950 dark:text-zinc-300">
-          <span className="text-amber-600 dark:text-vice-yellow font-bold">STATUS:</span> ALL SYSTEMS DEPLOYED & TESTED
+          <a
+            href={SOCIAL_LINKS.github.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sky-700 dark:text-vice-cyan hover:text-vice-pink font-bold transition-colors"
+          >
+            <GithubIcon className="w-4 h-4" />
+            <span>{SOCIAL_LINKS.github.handle}</span>
+          </a>
         </div>
       </div>
 
@@ -131,7 +142,9 @@ export const ProjectsSection: React.FC = () => {
             }}
           >
             {/* Top Comic Artwork Banner */}
-            <div className={`relative h-56 bg-gradient-to-br ${project.bannerGradient} p-6 flex flex-col justify-between border-b-4 border-black overflow-hidden`}>
+            <div
+              className={`relative h-56 bg-gradient-to-br ${project.bannerGradient} p-6 flex flex-col justify-between border-b-4 border-black overflow-hidden`}
+            >
               {/* Halftone texture overlay */}
               <div className="absolute inset-0 halftone-overlay opacity-30 pointer-events-none" />
 
@@ -141,7 +154,7 @@ export const ProjectsSection: React.FC = () => {
                   {project.issueNumber}
                 </span>
 
-                <span 
+                <span
                   className="font-bangers text-sm tracking-widest px-3 py-1 bg-black border-2 rotate-3"
                   style={{ color: project.accentColor, borderColor: project.accentColor }}
                 >
@@ -159,7 +172,7 @@ export const ProjectsSection: React.FC = () => {
                 </p>
               </div>
 
-              {/* Decorative Corner Action Stamp */}
+              {/* Decorative Corner Glow */}
               <div className="absolute -bottom-6 -right-6 w-24 h-24 rounded-full bg-black/40 border-2 border-white/20 blur-md pointer-events-none" />
             </div>
 
@@ -176,7 +189,10 @@ export const ProjectsSection: React.FC = () => {
                     KEY MISSION INTEL:
                   </div>
                   {project.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-center gap-2 text-xs font-mono text-purple-950 dark:text-zinc-300">
+                    <div
+                      key={idx}
+                      className="flex items-center gap-2 text-xs font-mono text-purple-950 dark:text-zinc-300"
+                    >
                       <span className="text-vice-pink">▶</span>
                       <span>{feat}</span>
                     </div>
@@ -198,25 +214,37 @@ export const ProjectsSection: React.FC = () => {
 
               {/* Action Buttons */}
               <div className="flex items-center gap-3 pt-3 border-t border-purple-200 dark:border-zinc-800 transition-colors duration-300">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 text-center font-bangers text-lg tracking-wider py-2.5 px-4 bg-vice-cyan text-black border-2 border-black shadow-[3px_3px_0px_#000] hover:bg-vice-yellow active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 uppercase"
-                >
-                  <ArrowUpRight className="w-4 h-4" />
-                  LAUNCH MISSION
-                </a>
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 text-center font-bangers text-lg tracking-wider py-2.5 px-4 bg-vice-cyan text-black border-2 border-black shadow-[3px_3px_0px_#000] hover:bg-vice-yellow active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 uppercase"
+                  >
+                    <ArrowUpRight className="w-4 h-4" />
+                    LAUNCH MISSION
+                  </a>
+                ) : (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 text-center font-bangers text-lg tracking-wider py-2.5 px-4 bg-vice-cyan text-black border-2 border-black shadow-[3px_3px_0px_#000] hover:bg-vice-yellow active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 uppercase"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                    {project.id === 'surya-portfolio' ? 'VIEW REPOSITORY' : 'VIEW ON GITHUB'}
+                  </a>
+                )}
 
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-2.5 bg-purple-100 dark:bg-[#1B0F33] text-purple-950 dark:text-white border-2 border-black shadow-[3px_3px_0px_#000] hover:bg-vice-pink hover:text-black transition-all"
-                  title="Source Code"
-                >
-                  <GithubIcon className="w-5 h-5" />
-                </a>
+                {!project.liveUrl && (
+                  <span
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase px-2.5 py-2.5 rounded bg-purple-100 dark:bg-[#1B0F33] text-purple-900 dark:text-zinc-300 border-2 border-black"
+                    title="Add live deployment URL in src/components/ProjectsSection.tsx when published"
+                  >
+                    <Clock className="w-3.5 h-3.5 text-vice-pink" />
+                    <span className="hidden sm:inline">Demo Link TBD</span>
+                  </span>
+                )}
               </div>
             </div>
           </motion.div>

@@ -7,6 +7,9 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      borderWidth: {
+        '3': '3px',
+      },
       colors: {
         vice: {
           pink: '#FF007F',
