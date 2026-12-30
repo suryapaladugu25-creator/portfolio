@@ -1,8 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Trophy, Code2, Music, Bike, Zap } from 'lucide-react';
+import { GraduationCap, Trophy, Code2, Music, Bike } from 'lucide-react';
+import { useProfile } from '../context/ProfileContext';
 
 export const AboutComicSection: React.FC = () => {
+  const { profile } = useProfile();
+  const { about } = profile;
+
   return (
     <section id="about" className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10">
       {/* Chapter Banner */}
@@ -17,12 +21,16 @@ export const AboutComicSection: React.FC = () => {
             </span>
           </div>
           <h2 className="text-4xl sm:text-6xl font-bangers tracking-wider text-[#15152F] dark:text-white mt-1 transition-colors duration-300">
-            ORIGIN STORY: <span className="text-sky-600 dark:text-vice-cyan">THE DUAL-LIFER</span>
+            {about.headline || 'ORIGIN STORY'}: <span className="text-sky-600 dark:text-vice-cyan">THE DUAL-LIFER</span>
           </h2>
         </div>
         <div className="hidden sm:block text-right">
-          <span className="font-bangers text-2xl text-purple-950 dark:text-vice-yellow block transition-colors duration-300">LOCATION: VICE CITY</span>
-          <span className="font-mono text-xs text-purple-700 dark:text-zinc-400">COORDINATES: 25.7617° N, 80.1918° W</span>
+          <span className="font-bangers text-2xl text-purple-950 dark:text-vice-yellow block transition-colors duration-300 uppercase">
+            BASE: {about.location || 'NEWTON SCHOOL OF TECHNOLOGY'}
+          </span>
+          <span className="font-mono text-xs text-purple-700 dark:text-zinc-400">
+            {about.coordinates || 'ADMIN MANAGED PROFILE'}
+          </span>
         </div>
       </div>
 
@@ -56,15 +64,17 @@ export const AboutComicSection: React.FC = () => {
           </div>
 
           <p className="text-[#2D2D44] dark:text-zinc-200 text-base leading-relaxed mb-4 transition-colors duration-300">
-            Deep in the digital trenches of computer science, mastering high-concurrency systems, low-level architecture, and forward-looking AI workflows. Not satisfied with textbook theory—every algorithm is tested against real-world performance benchmarks.
+            {about.summary}
           </p>
 
           <div className="p-4 bg-purple-50 dark:bg-[#090412] rounded-lg border-2 border-dashed border-vice-pink/60 flex flex-wrap gap-2 text-xs font-mono text-purple-950 dark:text-zinc-300 transition-colors duration-300">
             <span className="text-amber-600 dark:text-vice-yellow font-bold">CORE FOCUS:</span>
-            <span>Distributed Systems</span> •
-            <span>Full-Stack Web Architectures</span> •
-            <span>Interactive 3D Visual Computing</span> •
-            <span>Data Structures & Optimization</span>
+            {about.coreFocus.map((focus, idx) => (
+              <React.Fragment key={focus + idx}>
+                <span>{focus}</span>
+                {idx < about.coreFocus.length - 1 && <span>•</span>}
+              </React.Fragment>
+            ))}
           </div>
         </motion.div>
 
@@ -136,7 +146,7 @@ export const AboutComicSection: React.FC = () => {
           </p>
 
           <div className="mt-4 p-3 bg-purple-50 dark:bg-[#0A0414] rounded border-l-4 border-vice-yellow text-xs font-mono text-purple-950 dark:text-zinc-300 transition-colors duration-300">
-            "Code is poetry executed at the speed of electricity."
+            &ldquo;{about.quote}&rdquo;
           </div>
         </motion.div>
 

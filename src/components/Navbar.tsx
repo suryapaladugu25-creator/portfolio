@@ -31,11 +31,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navItems = [
     { id: 'hero', label: 'HQ' },
     { id: 'about', label: 'ORIGIN' },
+    { id: 'credentials', label: 'CAREER' },
     { id: 'skills', label: 'ARSENAL' },
     { id: 'projects', label: 'MISSIONS' },
     { id: 'hacktoberfest', label: 'VYPR OPS' },
     { id: 'beyond', label: 'OFF-DUTY' },
-    { id: 'contact', label: 'RADIO SURYA' },
+    { id: 'contact', label: 'CONTACT' },
   ];
 
   const handleLinkClick = (id: string) => {
@@ -76,15 +77,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </button>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 bg-white/80 dark:bg-[#120822]/80 px-4 py-1.5 rounded-full border border-purple-200 dark:border-vice-purple/40 shadow-sm dark:shadow-inner">
+            {/* Nav item spacing tuned for 8 links */}
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 bg-white/80 dark:bg-[#120822]/80 px-3 py-1.5 rounded-full border border-purple-200 dark:border-vice-purple/40 shadow-sm dark:shadow-inner">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => handleLinkClick(item.id)}
-                  className={`relative px-3.5 py-1.5 font-bangers text-lg tracking-wider transition-colors duration-200 ${
+                  className={`relative px-2.5 xl:px-3.5 py-1.5 font-bangers text-base xl:text-lg tracking-wider transition-colors duration-200 whitespace-nowrap ${
                     isActive 
                       ? 'text-vice-pink dark:text-vice-yellow' 
                       : 'text-[#15152F]/80 hover:text-vice-pink dark:text-zinc-300 dark:hover:text-vice-cyan'

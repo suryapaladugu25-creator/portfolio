@@ -20,7 +20,7 @@ export const DeveloperCharacter: React.FC<DeveloperCharacterProps> = ({
     transition: {
       duration: 2.2,
       repeat: Infinity,
-      ease: "easeInOut",
+      ease: "easeInOut" as const,
       times: [0, 0.22, 0.44, 0.64, 0.8, 0.9, 1.0]
     }
   };
